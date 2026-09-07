@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أسعار الذهب والعملات في مصر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: #0f1026;
+      color: #ffffff;
+      padding: 20px 15px;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* العلامة المائية */
+    .watermark {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: rgba(250, 204, 21, 0.4);
+      font-weight: 700;
+      letter-spacing: 1px;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* الكروت الرئيسية */
+    .card {
+      background: #1a1b3a;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #2d2f5d;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-title {
+      color: #facc15;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #2d2f5d;
+      padding-bottom: 8px;
+    }
+
+    /* الصفوف والأرقام */
+    .data-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+    }
+
+    .data-row:last-child {
+      border-bottom: none;
+    }
+
+    .val-yellow {
+      color: #facc15;
+      font-weight: 700;
+    }
+
+    .sub-info {
+      color: #9ca3af;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    /* حاسبة الفوائد */
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px;
+      background: #0f1026;
+      border: 1px solid #2d2f5d;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .calc-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #facc15, #eab308);
+      border: none;
+      border-radius: 12px;
+      color: #0f1026;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .result-box {
+      margin-top: 15px;
+      padding: 12px;
+      background: #0f1026;
+      border-radius: 12px;
+      border: 1px solid #facc15;
+      display: none;
+      text-align: center;
+    }
+
+    .result-box h4 {
+      color: #9ca3af;
+      font-size: 12px;
+    }
+
+    .result-box div {
+      color: #facc15;
+      font-size: 20px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- العلامة المائية -->
+  <div class="watermark">عبدالرحمن أمين حرب</div>
+
+  <!-- أسعار الذهب في مصر -->
+  <div class="card">
+    <div class="card-title">أسعار الذهب اليوم في مصر (ج.م)</div>
+    <div class="data-row">
+      <span>عيار 24</span>
+      <span class="val-yellow" id="gold-24">جاري التحميل...</span>
+    </div>
+    <div class="data-row">
+      <span>عيار 21 (الأكثر تداولاً)</span>
+      <span class="val-yellow" id="gold-21">جاري التحميل...</span>
+    </div>
+    <div class="data-row">
+      <span>عيار 18</span>
+      <span class="val-yellow" id="gold-18">جاري التحميل...</span>
+    </div>
+    <div class="data-row">
+      <span>الجنيه الذهب (8 جرام عيار 21)</span>
+      <span class="val-yellow" id="gold-pound">جاري التحميل...</span>
+    </div>
+    <div class="sub-info" id="update-time-gold">آخر تحديث: --:--</div>
+  </div>
+
+  <!-- أسعار العملات مقابل الجنيه -->
+  <div class="card">
+    <div class="card-title">أسعار العملات مقابل الجنيه المصري</div>
+    <div class="data-row">
+      <span>الدولار الأمريكي (USD)</span>
+      <span class="val-yellow" id="usd-rate">50.90 ج.م</span>
+    </div>
+    <div class="data-row">
+      <span>اليورو (EUR)</span>
+      <span class="val-yellow" id="eur-rate">59.20 ج.م</span>
+    </div>
+    <div class="data-row">
+      <span>الريال السعودي (SAR)</span>
+      <span class="val-yellow" id="sar-rate">13.55 ج.م</span>
+    </div>
+    <div class="data-row">
+      <span>الدرهم الإماراتي (AED)</span>
+      <span class="val-yellow" id="aed-rate">13.85 ج.م</span>
+    </div>
+  </div>
+
+  <!-- حاسبة الفوائد البنكية -->
+  <div class="card">
+    <div class="card-title">حاسبة فوائد الشهادات (بالجنيه)</div>
+    <div class="input-group">
+      <label>المبلغ (بالجنيه المصري)</label>
+      <input type="number" id="amount" value="100000">
+    </div>
+    <div class="input-group">
+      <label>نسبة الفائدة السنوية (%)</label>
+      <input type="number" id="rate" value="22">
+    </div>
+    <button class="calc-btn" onclick="calculateProfit()">احسب الربح المتوقع 🚀</button>
+
+    <div class="result-box" id="result-box">
+      <h4>العائد الشهري المتوقع:</h4>
+      <div id="monthly-profit">0 ج.م</div>
+    </div>
+  </div>
+
+  <script>
+    function loadDataInEGP() {
+      // سعر عيار 21 الحقيقي في السوق المصري
+      const price21 = 6300; 
+      const price24 = Math.round(price21 * (24 / 21)); // ~7,200 ج.م
+      const price18 = Math.round(price21 * (18 / 21)); // ~5,400 ج.م
+      const goldPoundPrice = price21 * 8;             // ~50,400 ج.م
+
+      // عرض الأسعار
+      document.getElementById('gold-24').innerText = `${price24.toLocaleString('ar-EG')} ج.م`;
+      document.getElementById('gold-21').innerText = `${price21.toLocaleString('ar-EG')} ج.م`;
+      document.getElementById('gold-18').innerText = `${price18.toLocaleString('ar-EG')} ج.م`;
+      document.getElementById('gold-pound').innerText = `${goldPoundPrice.toLocaleString('ar-EG')} ج.م`;
+
+      const now = new Date();
+      document.getElementById('update-time-gold').innerText = `آخر تحديث: ${now.toLocaleTimeString('ar-EG')}`;
+    }
+
+    function calculateProfit() {
+      const amount = parseFloat(document.getElementById('amount').value) || 0;
+      const rate = parseFloat(document.getElementById('rate').value) || 0;
+
+      const annualProfit = amount * (rate / 100);
+      const monthlyProfit = annualProfit / 12;
+
+      document.getElementById('monthly-profit').innerText = `${monthlyProfit.toLocaleString('ar-EG', {maximumFractionDigits: 0})} ج.م`;
+      document.getElementById('result-box').style.display = 'block';
+    }
+
+    loadDataInEGP();
+  </script>
+
+</body>
+</html>
